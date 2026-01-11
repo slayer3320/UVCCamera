@@ -24,8 +24,8 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion versionCompiler
-   	buildToolsVersion versionBuildTool
+    namespace 'com.serenegiant.usbcameracommon'
+    compileSdk versionCompiler
 
    	compileOptions {
    		sourceCompatibility javaSourceCompatibility
@@ -48,11 +48,8 @@ android {
 dependencies {
 	api fileTree(dir: 'libs', include: ['*.jar'])
 
-	implementation "com.android.support:support-v4:${supportLibVersion}"
-	implementation "com.android.support:support-annotations:${supportLibVersion}"
+	implementation 'androidx.core:core:1.12.0'
+	implementation 'androidx.annotation:annotation:1.7.1'
 
-	implementation("com.serenegiant:common:${commonLibVersion}") {
-   		exclude module: 'support-v4'
-   	}
 	implementation project(':libuvccamera')
 }
